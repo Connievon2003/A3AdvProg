@@ -44,8 +44,8 @@ public:
     // int shapes[6] = { CIRCLE , STAR_4, DIAMOND, SQUARE, STAR_6, CLOVER };
 
 private:
-    char colours[6] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
-    int shapes[6] = {CIRCLE, STAR_4, DIAMOND, SQUARE, STAR_6, CLOVER};
+    //char colours[6] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
+    //int shapes[6] = {CIRCLE, STAR_4, DIAMOND, SQUARE, STAR_6, CLOVER};
     std::string name;
 
     int qwirkleCounter;

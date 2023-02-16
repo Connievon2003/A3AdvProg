@@ -10,7 +10,7 @@
 class TileBag
 {
 private:
-    int length;
+    //int length;
     LinkedList *newBag;
     char colours[6] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
 public:
