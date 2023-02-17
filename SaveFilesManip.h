@@ -21,14 +21,16 @@ void saveGame(std::string name, Board *currentState, Player *player1, Player *pl
 void readBoard(std::string value, Board *board);
 void setTileBag(std::string value, TileBag *bag);
 std::string stringSolution(int col, int row, std::vector<std::vector<Tile *>> vector);
-std::string playerInfo(Player *player);
+std::string playerInfo(Player *player, int i);
 std::string tileBagContents(TileBag *tilebag);
 std::string boardState(Board *currentState);
 std::string getCurrentPlayerName(Player *player1, Player *player2, std::string currentPlayer);
 std::vector<std::string> returnVector(std::vector<std::string> vector, std::string value, int i, int *lengthPtr);
 std::string getCurrentPlayerName(Player *player1, Player *player2, std::string currentPlayer);
-bool saveHighScore(Player *player, int *countPtr);
+bool saveHighScore(Player *player);
 std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores);
-void saveScores();
+void saveScores(std::array<Player*, 5> topScores, int count);
+void printTopScores(std::array<Player*, 5> topScores);
+int loadScores(std::array<Player*, 5> topScores);
 
 #endif // SAVES_H

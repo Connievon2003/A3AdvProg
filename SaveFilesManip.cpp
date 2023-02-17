@@ -113,14 +113,14 @@ void setTileBag(std::string value, TileBag *bag)
 // Saves the game to a text file
 void saveGame(std::string saveName, Board *currentState, Player *player1, Player *player2, TileBag *tilebag, std::string currentPlayer)
 {
-
+    int i = 1;
     std::string path = "./save/";
     path += saveName;
     path += ".txt";
 
     std::ofstream outfile(path);
-    outfile << playerInfo(player1);
-    outfile << playerInfo(player2);
+    outfile << playerInfo(player1, i);
+    outfile << playerInfo(player2, i);
     outfile << ROWS << ", " << COLUMNS << "\n";
     outfile << currentState->printBoardValues() << "\n";
     outfile << tileBagContents(tilebag) << "\n";
@@ -129,13 +129,24 @@ void saveGame(std::string saveName, Board *currentState, Player *player1, Player
 }
 
 // retrieves the values of the players to save in file
-std::string playerInfo(Player *player)
-{
-    std::string pName = player->getName();
-    std::string pScore = std::to_string(player->getScore());
-    std::string pHand = player->getCurrentHands()->printElementChar();
-    std::string newLine = "\n";
-    std::string str = pName + newLine + pScore + newLine + pHand + newLine;
+std::string playerInfo(Player *player, int i)
+{   
+    std::string str = " ";
+    if ( i == 1)
+    {
+        std::string pName = player->getName();
+        std::string pScore = std::to_string(player->getScore());
+        std::string pHand = player->getCurrentHands()->printElementChar();
+        std::string newLine = "\n";
+        std::string str = pName + newLine + pScore + newLine + pHand + newLine;
+    }
+    else if ( i == 2 ) 
+    {
+        std::string pName = player->getName();
+        std::string pScore = std::to_string(player->getScore());
+        std::string newLine = "\n";
+        std::string str = pName + newLine + pScore + newLine;
+    }
     return str;
 }
 
@@ -204,8 +215,8 @@ std::string getCurrentPlayerName(Player *player1, Player *player2, std::string c
 }
 
 // checks if player is within the 5 top scores and saves the details
-bool saveHighScore(Player *player, int *countPtr){
-    int count = *countPtr;
+bool saveHighScore(Player *player){
+    int count = 0;
 
     Player* player1 = new Player(" ");  
     Player* player2 = new Player(" ");
@@ -215,15 +226,16 @@ bool saveHighScore(Player *player, int *countPtr){
     Player* player6 = new Player(" ");
     std::array<Player*, 5> topScores = {player1, player2, player3, player4, player5};
     
-    // load document with saved scores
+    count = loadScores(topScores);
 
     if (count < 5) 
     {
         topScores[count] = player;
         count ++;
-        *countPtr = count;
+        //*countPtr = count;
         topScores = bubbleSort(count, topScores);
-        //printResultsTest(topScores, count);
+        saveScores(topScores, count);
+        printTopScores(topScores);
         return true;
     }
 
@@ -232,16 +244,15 @@ bool saveHighScore(Player *player, int *countPtr){
     {
         topScores[0] = player;
         count++;
-        *countPtr = count;
-        std::cout << "4" << std::endl;
+        //*countPtr = count;
         topScores = bubbleSort(5, topScores);
-        //printResultsTest(topScores, 5);
+        printTopScores(topScores); 
+        saveScores(topScores, count);
+        printTopScores(topScores);
         return true;
     }
-    else
-    {
-        return false;
-    }
+
+    return false;
 }
 
 std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores)
@@ -262,8 +273,41 @@ std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores)
     return topScores;
 }
 
-void saveScores()
+void saveScores(std::array<Player*, 5> topScores, int count)
 {
-
+    std::ofstream outfile;
+    outfile.open("saveScores.txt");
+    outfile << count;
+    for (Player* player : topScores)
+    {
+        outfile << playerInfo(player, 2);
+    }
+    void close();
 }
 
+void printTopScores(std::array<Player*, 5> topScores) 
+{
+    std::cout << "\n THE TOP 5 PLAYER ARE \n";
+        for (Player* player : topScores)
+    {
+        std::cout << "Name: " << player->getName() << " Score: " << player->getScore() <<std::endl;
+    }
+}
+
+int loadScores(std::array<Player*, 5> topScores)
+{
+    int count = 0;std::ifstream file("saveScores.txt");
+    std::string line;
+    int row = 0;
+    if (file.is_open()){
+    while (!file.eof())
+    {
+        std::string line;
+        std::getline(file, line);
+        for (char c : line)
+        {
+            //TODO read, put count into variable, set name and score of each player in topScores.
+        }
+    }
+    return count;
+}
