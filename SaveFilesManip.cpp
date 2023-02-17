@@ -11,7 +11,6 @@
 #include <sstream>
 #include <cstring>
 #include <algorithm>
-#include <array>
 
 // All methods that handle access and manipulation of save files
 // should go here
@@ -205,43 +204,66 @@ std::string getCurrentPlayerName(Player *player1, Player *player2, std::string c
 }
 
 // checks if player is within the 5 top scores and saves the details
-bool saveHighScore(Player *player){
-    std::array<Player*, 5> topScores({});
-    if (topScores.empty())
-        {   
-            topScores[0]= player;
-        }
-    else    
+bool saveHighScore(Player *player, int *countPtr){
+    int count = *countPtr;
+
+    Player* player1 = new Player(" ");  
+    Player* player2 = new Player(" ");
+    Player* player3 = new Player(" "); 
+    Player* player4 = new Player(" ");
+    Player* player5 = new Player(" ");
+    Player* player6 = new Player(" ");
+    std::array<Player*, 5> topScores = {player1, player2, player3, player4, player5};
+    
+    // load document with saved scores
+
+    if (count < 5) 
+    {
+        topScores[count] = player;
+        count ++;
+        *countPtr = count;
+        topScores = bubbleSort(count, topScores);
+        //printResultsTest(topScores, count);
+        return true;
+    }
+
+    topScores = bubbleSort(5, topScores);
+    if (count >= 5 && topScores[0]->getScore() < player->getScore())
+    {
+        topScores[0] = player;
+        count++;
+        *countPtr = count;
+        std::cout << "4" << std::endl;
+        topScores = bubbleSort(5, topScores);
+        //printResultsTest(topScores, 5);
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores)
+{
+    for (int i = 0; i < count - 1; i++)
+    {
+        for (int j = i; j < count; j++)
         {
-            if (topScores.begin() != topScores.end())
+            if (topScores[i]->getScore() > topScores[j]->getScore())
             {
-                std::sort(topScores.begin(), topScores.end(), wayToSort);
-                Player *temp = *topScores.end();
-                if (temp->getScore() < player->getScore())
-                {
-                     *topScores.end() = player;
-                }
-                delete temp;
+                Player* temp = topScores[i];
+                topScores[i] = topScores[j];
+                topScores[j] = temp;
             }
-            else
-            {
-                if (topScores[0]->getScore() < player->getScore())
-                {
-                    Player* temp = topScores[0];
-                    topScores[0] = player;
-                    topScores[1] = temp;
+        }
+    }
 
-                    delete temp;
-                }
-                else
-                {
-                    topScores[1] = player;
-                }
-            }
-        }    
-    return true;
+    return topScores;
 }
 
-bool wayToSort(Player *player1, Player* player2){
-    return player1->getScore() > player2->getScore();
+void saveScores()
+{
+
 }
+

@@ -96,6 +96,8 @@ int main(void)
 
 int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
 {
+   int count = 0;
+   int *countPtr = &count;
    std::cin.clear();
    // board->printCurrentBoard();
 
@@ -110,7 +112,7 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
             std::cout << "\n"
                       << player1->getName() << " YOU WON WOOHOO!\n";
 
-            if (saveHighScore(player1) == true) 
+            if (saveHighScore(player1, countPtr) == true) 
             {
                std::cout << "\n"
                          << player1->getName() << " YOU MADE IT TO THE TOP 5!\n";
@@ -127,12 +129,12 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
          {
 
             std::cout << "\n"
-                      << player1->getName() << " YOU WON WOOHOO!\n";
+                      << player2->getName() << " YOU WON WOOHOO!\n";
 
-            if (saveHighScore(player1) == true) 
+            if (saveHighScore(player2, countPtr) == true) 
             {
                std::cout << "\n"
-                         << player1->getName() << " YOU MADE IT TO THE TOP 5!\n";
+                         << player2->getName() << " YOU MADE IT TO THE TOP 5!\n";
             }           
 
             exit(EXIT_SUCCESS);

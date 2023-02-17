@@ -10,6 +10,7 @@
 
 #include <vector>
 #include <string>
+#include <array>
 
 
 // All methods that handle access and manipulation of save files
@@ -26,7 +27,8 @@ std::string boardState(Board *currentState);
 std::string getCurrentPlayerName(Player *player1, Player *player2, std::string currentPlayer);
 std::vector<std::string> returnVector(std::vector<std::string> vector, std::string value, int i, int *lengthPtr);
 std::string getCurrentPlayerName(Player *player1, Player *player2, std::string currentPlayer);
-bool saveHighScore(Player *player);
-bool wayToSort(Player *player1, Player* player2);
+bool saveHighScore(Player *player, int *countPtr);
+std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores);
+void saveScores();
 
 #endif // SAVES_H
