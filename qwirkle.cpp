@@ -31,6 +31,7 @@ void playerTurn(Player *player, Board *board, TileBag *bag, Player *other);
 bool place(std::string tile, std::string location, Player *player, Board *board, TileBag *bag, Player *other);
 bool replace(std::string tile, Player *player, LinkedList *list);
 bool save(std::string saveName, Board *currentState, Player *player1, Player *player2, TileBag *tilebag, std::string activePlayer);
+
 void error();
 
 int main(void)
@@ -105,9 +106,15 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
       {
          if (player1->getCurrentHands()->getLength() == 0)
          {
-
+            
             std::cout << "\n"
                       << player1->getName() << " YOU WON WOOHOO!\n";
+
+            if (saveHighScore(player1) == true) 
+            {
+               std::cout << "\n"
+                         << player1->getName() << " YOU MADE IT TO THE TOP 5!\n";
+            }          
 
             exit(EXIT_SUCCESS);
          }
@@ -121,6 +128,12 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
 
             std::cout << "\n"
                       << player1->getName() << " YOU WON WOOHOO!\n";
+
+            if (saveHighScore(player1) == true) 
+            {
+               std::cout << "\n"
+                         << player1->getName() << " YOU MADE IT TO THE TOP 5!\n";
+            }           
 
             exit(EXIT_SUCCESS);
          }

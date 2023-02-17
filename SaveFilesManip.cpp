@@ -10,6 +10,8 @@
 #include <string>
 #include <sstream>
 #include <cstring>
+#include <algorithm>
+#include <array>
 
 // All methods that handle access and manipulation of save files
 // should go here
@@ -200,4 +202,49 @@ std::string getCurrentPlayerName(Player *player1, Player *player2, std::string c
     {
         return currentPlayer;
     }
+}
+
+bool saveHighScore(Player *player){
+    std::array<Player*, 5> topScores({});
+    if (topScores.empty())
+        {   
+            topScores[0]= player;
+        }
+    else    
+        {
+            if (topScores.begin() != topScores.end())
+            {
+                std::sort(topScores.begin(), topScores.end(), wayToSort);
+                Player *temp = *topScores.end();
+                if (temp->getScore() < player->getScore())
+                {
+                     *topScores.end() = player;
+                }
+                delete temp;
+            }
+            else
+            {
+                if (topScores[0]->getScore() < player->getScore())
+                {
+                    Player* temp = topScores[0];
+                    topScores[0] = player;
+                    topScores[1] = temp;
+
+                    delete temp;
+                }
+                else
+                {
+                    topScores[1] = player;
+                }
+            }
+        }    
+    return true;
+}
+
+bool sortTopScores(Player *player){
+
+}
+
+bool wayToSort(Player *player1, Player* player2){
+    return player1->getScore() > player2->getScore();
 }
