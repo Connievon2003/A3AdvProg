@@ -204,6 +204,7 @@ std::string getCurrentPlayerName(Player *player1, Player *player2, std::string c
     }
 }
 
+// checks if player is within the 5 top scores and saves the details
 bool saveHighScore(Player *player){
     std::array<Player*, 5> topScores({});
     if (topScores.empty())
@@ -239,10 +240,6 @@ bool saveHighScore(Player *player){
             }
         }    
     return true;
-}
-
-bool sortTopScores(Player *player){
-
 }
 
 bool wayToSort(Player *player1, Player* player2){
