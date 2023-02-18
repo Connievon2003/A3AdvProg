@@ -103,7 +103,7 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
    Player* playerE = new Player(" ");
    Player* playerF = new Player(" ");
    std::array<Player*, 5> topScores = {playerA, playerB, playerC, playerD, playerF};
-   int count = 0;
+   int count = loadScores(topScores);
    std::cin.clear();
    // board->printCurrentBoard();
 

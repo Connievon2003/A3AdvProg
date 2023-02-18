@@ -217,31 +217,47 @@ std::string getCurrentPlayerName(Player *player1, Player *player2, std::string c
 // checks if player is within the 5 top scores and saves the details
 bool saveHighScore(std::array<Player*, 5> topScores, Player *player, int count)
 {
-    //int count = *countPtr;//loadScores(topScores);
-    
     bool result = false;
 
-    if (count < 5) 
+    if (count == 1)
     {
-        topScores[count] = player;
-        topScores = bubbleSort(count, topScores);
-        //printTopScores(topScores);
+        topScores[count - 1] = player;
         result = true;
     }
-
+    else if (count == 2)
+    {
+        topScores[count - 1] = player;
+        result = true;
+    }
+    else if (count == 3)
+    {
+        topScores[count - 1] = player;
+        result = true;
+    }
+    else if (count == 4)
+    {
+        topScores[count - 1] = player;
+        result = true;
+    }
+    else if (count == 5)
+    {
+        topScores[count - 1] = player;
+        result = true;
+    }
+    
     topScores = bubbleSort(5, topScores);
-    if (count >= 5 && topScores[0]->getScore() < player->getScore())
+    if (count > 5 && topScores[0]->getScore() < player->getScore())
     {
         topScores[0] = player;
         topScores = bubbleSort(5, topScores);
-        //printTopScores(topScores);
         result = true;
-        
     }
     saveScores(topScores, count, result);
+    printTopScores(topScores);
     return result;
 }
 
+// Sorts the array of top Scores
 std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores)
 {
     for (int i = 0; i < count - 1; i++)
@@ -260,6 +276,7 @@ std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores)
     return topScores;
 }
 
+// Saves the top scores in a file
 void saveScores(std::array<Player*, 5> topScores, int count, bool success)
 {
     if (success)
@@ -275,15 +292,17 @@ void saveScores(std::array<Player*, 5> topScores, int count, bool success)
     }
 }
 
+// Prints the Top 5 Scores
 void printTopScores(std::array<Player*, 5> topScores) 
 {
-    std::cout << "\n THE TOP 5 PLAYER ARE \n";
-        for (Player* player : topScores)
+    std::cout << "\n>THE TOP 5 PLAYER ARE \n";
+        for (int i = 0; i < 5; i++)
     {
-        std::cout << "Name: " << player->getName() << " Score: " << player->getScore() <<std::endl;
+        std::cout << "Name: " << topScores[i]->getName() << " Score: " << topScores[i]->getScore() <<std::endl;
     }
 }
 
+// Loads the Top Scores from the file
 int loadScores(std::array<Player*, 5> topScores)
 {
     int count = 0;
