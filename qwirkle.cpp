@@ -69,7 +69,7 @@ int main(void)
          }
          else
          {
-            std::cout << "\nNO SUCH SAVE EXISTS!\n";
+            std::cout << "\nNO SUCH SAVED FILE EXISTS!\n";
          }
       }
       if (choice == 3)
@@ -96,6 +96,14 @@ int main(void)
 
 int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
 {
+   Player* playerA = new Player(" "); 
+   Player* playerB = new Player(" ");
+   Player* playerC = new Player(" ");
+   Player* playerD = new Player(" ");
+   Player* playerE = new Player(" ");
+   Player* playerF = new Player(" ");
+   std::array<Player*, 5> topScores = {playerA, playerB, playerC, playerD, playerF};
+   int count = 0;
    std::cin.clear();
    // board->printCurrentBoard();
 
@@ -109,8 +117,8 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
             
             std::cout << "\n"
                       << player1->getName() << " YOU WON WOOHOO!\n";
-
-            if (saveHighScore(player1) == true) 
+            count++;
+            if (saveHighScore(topScores, player1, count) == true) 
             {
                std::cout << "\n"
                          << player1->getName() << " YOU MADE IT TO THE TOP 5!\n";
@@ -129,7 +137,8 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
             std::cout << "\n"
                       << player2->getName() << " YOU WON WOOHOO!\n";
 
-            if (saveHighScore(player2) == true) 
+            count++;
+            if (saveHighScore(topScores, player2, count) == true) 
             {
                std::cout << "\n"
                          << player2->getName() << " YOU MADE IT TO THE TOP 5!\n";

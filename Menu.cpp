@@ -180,7 +180,7 @@ bool Menu::loadGameMenu(Player *player1, Player *player2, TileBag *bag, Board *b
         else if (i == 1)
         {
             std::string score = line;
-            player1->setScore(stoi(score));
+            player1->setScore(stoi(score), 1);
         }
         else if (i == 2)
         {
@@ -193,7 +193,7 @@ bool Menu::loadGameMenu(Player *player1, Player *player2, TileBag *bag, Board *b
         else if (i == 4)
         {
             std::string score = line;
-            player2->setScore(stoi(score));
+            player2->setScore(stoi(score), 1);
         }
         else if (i == 5)
         {

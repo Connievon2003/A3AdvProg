@@ -215,26 +215,16 @@ std::string getCurrentPlayerName(Player *player1, Player *player2, std::string c
 }
 
 // checks if player is within the 5 top scores and saves the details
-bool saveHighScore(Player *player){
-
-    Player* player1 = new Player(" ");  
-    Player* player2 = new Player(" ");
-    Player* player3 = new Player(" "); 
-    Player* player4 = new Player(" ");
-    Player* player5 = new Player(" ");
-    Player* player6 = new Player(" ");
-    std::array<Player*, 5> topScores = {player1, player2, player3, player4, player5};
+bool saveHighScore(std::array<Player*, 5> topScores, Player *player, int count)
+{
+    //int count = *countPtr;//loadScores(topScores);
     
-    int count = loadScores(topScores);
-    Player* temp;
     bool result = false;
 
     if (count < 5) 
     {
         topScores[count] = player;
-        count ++;
         topScores = bubbleSort(count, topScores);
-        
         //printTopScores(topScores);
         result = true;
     }
@@ -242,11 +232,9 @@ bool saveHighScore(Player *player){
     topScores = bubbleSort(5, topScores);
     if (count >= 5 && topScores[0]->getScore() < player->getScore())
     {
-        temp = topScores[0];
         topScores[0] = player;
-        count++;
-        
         topScores = bubbleSort(5, topScores);
+        //printTopScores(topScores);
         result = true;
         
     }
@@ -300,18 +288,28 @@ int loadScores(std::array<Player*, 5> topScores)
 {
     int count = 0;
     std::ifstream file("saveScores.txt");
-    std::string line;
-    int row = 0;
     if (file.is_open()){
-    while (!file.eof())
-    {
+        int i = 0;
+        int j = 0;
         std::string line;
-        std::getline(file, line);
-        // for (char c : line)
-        // {
-        //     //TODO read, put count into variable, set name and score of each player in topScores.
-        // }
-    }
+        while (!file.eof())
+        {
+            std::getline(file, line);
+            if (i == 0)
+            {
+                count = stoi(line);
+            }
+            else if ( i % 2 == 1)
+            {
+                topScores[j]->setName(line); 
+            }
+            else
+            {
+                topScores[j]->setScore(stoi(line), 2);
+                j++;
+            }
+            i++;
+        }
     }
     return count;
 }

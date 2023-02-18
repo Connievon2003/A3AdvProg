@@ -25,7 +25,7 @@ public:
     std::string getName();
     void setName(std::string name);
     int getScore();
-    void setScore(int score);
+    void setScore(int score, int choice);
     LinkedList *getCurrentHands();
     LinkedList *getPlacedHands();
     void setCurrentHand(std::string hand, Player *player);

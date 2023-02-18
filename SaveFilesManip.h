@@ -27,7 +27,7 @@ std::string boardState(Board *currentState);
 std::string getCurrentPlayerName(Player *player1, Player *player2, std::string currentPlayer);
 std::vector<std::string> returnVector(std::vector<std::string> vector, std::string value, int i, int *lengthPtr);
 std::string getCurrentPlayerName(Player *player1, Player *player2, std::string currentPlayer);
-bool saveHighScore(Player *player);
+bool saveHighScore(std::array<Player*, 5> topScores, Player *player, int count);
 std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores);
 void saveScores(std::array<Player*, 5> topScores, int count, bool success);
 void printTopScores(std::array<Player*, 5> topScores);

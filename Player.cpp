@@ -38,9 +38,16 @@ int Player::getScore()
     return this->score;
 }
 
-void Player::setScore(int x)
+void Player::setScore(int x, int choice)
 {
-    this->score += x;
+    if (choice == 1)
+    {
+        this->score += x;
+    }
+    else if (choice == 2)
+    {
+        this->score = x;
+    }
 }
 
 std::string Player::getName()
@@ -182,7 +189,7 @@ void Player::calculateScore(Player* player, Player* other, Board* board) {
     int incrementalScore = 0; 
     incrementalScore = totalRunningScore - board->getBoardScore();
 
-    player->setScore(incrementalScore);
+    player->setScore(incrementalScore, 1);
     board->setBoardScore(incrementalScore);   
 }
 
