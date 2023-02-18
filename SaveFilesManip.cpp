@@ -119,8 +119,8 @@ void saveGame(std::string saveName, Board *currentState, Player *player1, Player
     path += ".txt";
 
     std::ofstream outfile(path);
-    outfile << playerInfo(player1, i);
-    outfile << playerInfo(player2, i);
+    outfile << playerInfo(player1, 1);
+    outfile << playerInfo(player2, 1);
     outfile << ROWS << ", " << COLUMNS << "\n";
     outfile << currentState->printBoardValues() << "\n";
     outfile << tileBagContents(tilebag) << "\n";
@@ -138,14 +138,14 @@ std::string playerInfo(Player *player, int i)
         std::string pScore = std::to_string(player->getScore());
         std::string pHand = player->getCurrentHands()->printElementChar();
         std::string newLine = "\n";
-        std::string str = pName + newLine + pScore + newLine + pHand + newLine;
+        str = pName + newLine + pScore + newLine + pHand + newLine;
     }
     else if ( i == 2 ) 
     {
         std::string pName = player->getName();
         std::string pScore = std::to_string(player->getScore());
         std::string newLine = "\n";
-        std::string str = pName + newLine + pScore + newLine;
+        str = newLine + pName + newLine + pScore;
     }
     return str;
 }
@@ -216,7 +216,6 @@ std::string getCurrentPlayerName(Player *player1, Player *player2, std::string c
 
 // checks if player is within the 5 top scores and saves the details
 bool saveHighScore(Player *player){
-    int count = 0;
 
     Player* player1 = new Player(" ");  
     Player* player2 = new Player(" ");
@@ -226,33 +225,33 @@ bool saveHighScore(Player *player){
     Player* player6 = new Player(" ");
     std::array<Player*, 5> topScores = {player1, player2, player3, player4, player5};
     
-    count = loadScores(topScores);
+    int count = loadScores(topScores);
+    Player* temp;
+    bool result = false;
 
     if (count < 5) 
     {
         topScores[count] = player;
         count ++;
-        //*countPtr = count;
         topScores = bubbleSort(count, topScores);
-        saveScores(topScores, count);
-        printTopScores(topScores);
-        return true;
+        
+        //printTopScores(topScores);
+        result = true;
     }
 
     topScores = bubbleSort(5, topScores);
     if (count >= 5 && topScores[0]->getScore() < player->getScore())
     {
+        temp = topScores[0];
         topScores[0] = player;
         count++;
-        //*countPtr = count;
+        
         topScores = bubbleSort(5, topScores);
-        printTopScores(topScores); 
-        saveScores(topScores, count);
-        printTopScores(topScores);
-        return true;
+        result = true;
+        
     }
-
-    return false;
+    saveScores(topScores, count, result);
+    return result;
 }
 
 std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores)
@@ -273,16 +272,19 @@ std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores)
     return topScores;
 }
 
-void saveScores(std::array<Player*, 5> topScores, int count)
+void saveScores(std::array<Player*, 5> topScores, int count, bool success)
 {
-    std::ofstream outfile;
-    outfile.open("saveScores.txt");
-    outfile << count;
-    for (Player* player : topScores)
+    if (success)
     {
-        outfile << playerInfo(player, 2);
+        std::ofstream outfile;
+        outfile.open("saveScores.txt");
+        outfile << count;
+        for (int i = 0; i < 5; i++)
+        {
+            outfile << playerInfo(topScores[i], 2);
+        }
+        void close();
     }
-    void close();
 }
 
 void printTopScores(std::array<Player*, 5> topScores) 
@@ -296,7 +298,8 @@ void printTopScores(std::array<Player*, 5> topScores)
 
 int loadScores(std::array<Player*, 5> topScores)
 {
-    int count = 0;std::ifstream file("saveScores.txt");
+    int count = 0;
+    std::ifstream file("saveScores.txt");
     std::string line;
     int row = 0;
     if (file.is_open()){
@@ -304,10 +307,11 @@ int loadScores(std::array<Player*, 5> topScores)
     {
         std::string line;
         std::getline(file, line);
-        for (char c : line)
-        {
-            //TODO read, put count into variable, set name and score of each player in topScores.
-        }
+        // for (char c : line)
+        // {
+        //     //TODO read, put count into variable, set name and score of each player in topScores.
+        // }
+    }
     }
     return count;
 }

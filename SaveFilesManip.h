@@ -29,7 +29,7 @@ std::vector<std::string> returnVector(std::vector<std::string> vector, std::stri
 std::string getCurrentPlayerName(Player *player1, Player *player2, std::string currentPlayer);
 bool saveHighScore(Player *player);
 std::array<Player*, 5> bubbleSort(int count, std::array<Player*, 5> topScores);
-void saveScores(std::array<Player*, 5> topScores, int count);
+void saveScores(std::array<Player*, 5> topScores, int count, bool success);
 void printTopScores(std::array<Player*, 5> topScores);
 int loadScores(std::array<Player*, 5> topScores);
 
