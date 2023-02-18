@@ -32,7 +32,7 @@ public:
     void setCurrentHand(std::string hand, Player *player);
 
     // Functions
-    void dealTiles(LinkedList *tileBag);
+    void dealTiles(LinkedList *tileBag, int numberPlayers);
     void placeTile(int y, int x, Tile *tile, LinkedList *TileBag, Board *board);
     void replaceTile(Tile *oldTile, LinkedList *tileBag);
     void calculateScore(Player *player, std::array<Player*, 4> players, Board *board);
@@ -48,7 +48,7 @@ private:
     //char colours[6] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
     //int shapes[6] = {CIRCLE, STAR_4, DIAMOND, SQUARE, STAR_6, CLOVER};
     std::string name;
-
+    //int* hand_sizePtr;
     int qwirkleCounter;
     LinkedList *placedHands;
     LinkedList *currentHands;

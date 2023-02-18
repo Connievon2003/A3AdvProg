@@ -94,12 +94,27 @@ int Player::getQWIRKLECounter()
     return this->qwirkleCounter;
 }
 
-void Player::dealTiles(LinkedList *tileBag)
+void Player::dealTiles(LinkedList *tileBag, int numberPlayers)
 {
-    // add 5 tiles to hand and
-    // remove 5 tiles from tile bag
+    // define size of hand depending on number of players
+    // add size of hand -1 number of tiles to hand and
+    // remove size of hand -1 number of tiles from tile bag
+    int hand_size = 6; 
+    switch (numberPlayers)
+    {
+        case 2:
+            hand_size = 6;
+        case 3:
+            hand_size = 4;
+        case 4:
+            hand_size = 3;
+        default:
+            hand_size = 6;
+    }
 
-    for (int i = 0; i < HAND_SIZE; i++)
+    //*hand_sizePtr = hand_size;
+
+    for (int i = 0; i < hand_size; i++)
     {
 
         Node *tile = tileBag->accessElement(0);
@@ -181,7 +196,7 @@ void Player::calculateScore(Player* player, std::array<Player*, 4> players, Boar
         }      
     }
     int totalRunningScore = 0;
-    //TODO change 6 to number of tiles
+    //TODO 
     totalRunningScore = runningScore + (players[0]->getQWIRKLECounter() * 6) + (players[1]->getQWIRKLECounter() * 6) + 
                             (players[2]->getQWIRKLECounter() * 6) + (players[3]->getQWIRKLECounter() * 6);
 
@@ -199,6 +214,8 @@ void Player::calculateScore(Player* player, std::array<Player*, 4> players, Boar
 //Player actions
 int Player::checkQWIRKLE(Player* player, std::array<Player*, 4> players, Board* board) {
     std::vector<std::vector<Tile*>> boardState = board->getBoardState();
+
+
 
     int horizontalColorCheck = 0;
     int horizontalShapeCheck = 0;
@@ -266,7 +283,7 @@ int Player::checkQWIRKLE(Player* player, std::array<Player*, 4> players, Board* 
     
     if(increment >= 1) {
         player->setQWIRKLECounter(increment);      
-        //TODO change 6 to number of tiles
+        //TODO 
         return increment * 6;      
     }
     else {

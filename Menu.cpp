@@ -94,7 +94,7 @@ int Menu::newGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board
     
     int i = 0;
     // Loops until name requirements are met
-    while (playerNameLoop == true || i < numberPlayers)
+    while (playerNameLoop == true)
     {
         std::cout << "Enter a name for player " << i + 1 << " (uppercase characters only)\n>  ";
         if (!std::cin.eof())
@@ -105,15 +105,23 @@ int Menu::newGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board
 
             if (nameCheck(name) == true)
             {
-
                 players[i]->setName(name);
-                players[i]->dealTiles(bag->getBagList());
-                //playerNameLoop = false;
+                players[i]->dealTiles(bag->getBagList(), numberPlayers);
                 std::cout << "Player " << i + 1 << " Created\n";
                 i++;
+                if ( i == numberPlayers)
+                {
+                    playerNameLoop = false;
+                }
                 std::cin.clear();
                 std::cin.ignore();
                 
+            }
+            else if ( name == "quit")
+            {
+                std::cout << "Goodbye\n";
+                playerNameLoop = false;
+                exit(EXIT_SUCCESS);
             }
             else
             {
