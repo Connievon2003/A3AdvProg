@@ -113,7 +113,7 @@ void setTileBag(std::string value, TileBag *bag)
 // Saves the game to a text file
 void saveGame(std::string saveName, Board *currentState, Player *player1, Player *player2, TileBag *tilebag, std::string currentPlayer)
 {
-    int i = 1;
+    //int i = 1;
     std::string path = "./save/";
     path += saveName;
     path += ".txt";
