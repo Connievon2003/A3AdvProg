@@ -69,7 +69,7 @@ int main(void)
          }
          else
          {
-            std::cout << "\nNO SUCH SAVED FILE EXISTS!\n";
+            std::cout << "\nNO SUCH FILE EXISTS!\n";
          }
       }
       if (choice == 3)
@@ -148,6 +148,13 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
       }
       playerTurn(player2, board, bag, player1);
    }
+   
+   delete playerA;
+   delete playerB;
+   delete playerC;
+   delete playerD;
+   delete playerE;
+
    return 1;
 }
 
