@@ -212,9 +212,7 @@ void playerTurn(Player *player, Board *board, TileBag *bag, std::array<Player*, 
          }
          k++;
       }
-
       k++;
-
       while (input[k] != ' ')
       {
          if (input[k] != separator)
@@ -386,7 +384,7 @@ bool save(std::string saveName, Board *currentState, std::array<Player*, 4> play
 void error()
 {
    std::cout << "\nValid commands are: ";
-   std::cout << "\n place <tilename> at <letter,number>";
+   std::cout << "\n place <tilename> at <letternumber> (Ex: place G6 at M9)";
    std::cout << "\n replace <tilename>";
    std::cout << "\n save <savename>";
    std::cout << "\n quit\n\n";

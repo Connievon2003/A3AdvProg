@@ -64,13 +64,13 @@ int Menu::newGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board
     // Enter Player 1's name
     bool playerNameLoop = true;
 
-    std::cout << "Starting a New Game\n\n";
+    std::cout << "\nStarting a New Game\n\n";
 
     int numberPlayers = 2;
     bool correctInput = false;
     while (correctInput == false)
     {
-        std::cout << "How many players for this game?(Min2 max4)\n\n";
+        std::cout << "How many players for this game?(Min2 Max4)\n";
         std::string input;
         std::cin >> input;
         if (numCheck(input) != 0)
@@ -91,7 +91,7 @@ int Menu::newGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board
             std::cout << "Please enter only numbers between 2 and 4, no letters \n";
         }
     }
-    
+
     int i = 0;
     // Loops until name requirements are met
     while (playerNameLoop == true)

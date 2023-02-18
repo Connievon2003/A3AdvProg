@@ -126,7 +126,7 @@ void saveGame(std::string saveName, Board *currentState, std::array<Player*, 4> 
     outfile << ROWS << ", " << COLUMNS << "\n";
     outfile << currentState->printBoardValues() << "\n";
     outfile << tileBagContents(tilebag) << "\n";
-    outfile << std::to_string(count);
+    outfile << std::to_string(count)<< "\n";
     outfile << currentPlayer;
     void close();
 }

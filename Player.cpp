@@ -100,20 +100,21 @@ void Player::dealTiles(LinkedList *tileBag, int numberPlayers)
     // add size of hand -1 number of tiles to hand and
     // remove size of hand -1 number of tiles from tile bag
     int hand_size = 6; 
+    
     switch (numberPlayers)
     {
         case 2:
             hand_size = 6;
+            break;
         case 3:
             hand_size = 4;
+            break;
         case 4:
             hand_size = 3;
-        default:
-            hand_size = 6;
+            break;
     }
 
     //*hand_sizePtr = hand_size;
-
     for (int i = 0; i < hand_size; i++)
     {
 
@@ -122,6 +123,15 @@ void Player::dealTiles(LinkedList *tileBag, int numberPlayers)
 
         tileBag->removeFront();
     }
+    // int i = 0;
+    // while (i < hand_size)
+    // {
+    //     Node *tile = tileBag->accessElement(0);
+    //     this->currentHands->addFront(tile->getTile());
+
+    //     tileBag->removeFront();
+    //     i++;        
+    // }
 }
 
 void Player::placeTile(int y, int x, Tile *tile, LinkedList *tileBag, Board *board)
