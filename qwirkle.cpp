@@ -26,19 +26,20 @@
 //    The game loop works by passing each player to the player turn function consecutively
 //    where each player can take one of the player actions place, replace, save or quit
 
-int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag);
-void playerTurn(Player *player, Board *board, TileBag *bag, Player *other);
-bool place(std::string tile, std::string location, Player *player, Board *board, TileBag *bag, Player *other);
+int gameloop(std::array<Player*, 4> players, Board *board, TileBag *bag, int numberPlayers);
+void playerTurn(Player *player, Board *board, TileBag *bag, std::array<Player*, 4> players, int numberPlayers);
+bool place(std::string tile, std::string location, Player *player, Board *board, TileBag *bag, std::array<Player*, 4> players);
 bool replace(std::string tile, Player *player, LinkedList *list);
-bool save(std::string saveName, Board *currentState, Player *player1, Player *player2, TileBag *tilebag, std::string activePlayer);
-
+bool save(std::string saveName, Board *currentState, std::array<Player*, 4> players, int numberPlayers, TileBag *tilebag, std::string activePlayer);
 void error();
 
 int main(void)
 {
-
    Player *player1 = new Player("");
    Player *player2 = new Player("");
+   Player *player3 = new Player("");
+   Player *player4 = new Player("");
+   std::array<Player*, 4> players = {player1, player2, player3, player4};
    TileBag *bag = new TileBag(new LinkedList());
    std::cout << "\n";
 
@@ -50,22 +51,24 @@ int main(void)
    std::cout << "Welcome to Qwirkle!\n-------------------" << std::endl;
    do
    {
+      int numberPlayers = 0;
       menu.mainMenu();
       std::cin >> choice;
       std::cout << "\n>";
       if (choice == 1)
       {
-         menu.newGameMenu(player1, player2, bag, board);
+         numberPlayers = menu.newGameMenu(players, bag, board);
          std::cin.clear();
-         gameloop(player1, player2, board, bag);
+         gameloop(players, board, bag, numberPlayers);
       }
       if (choice == 2)
       {
-
-         if (menu.loadGameMenu(player1, player2, bag, board) == true)
+         int* numberPlayersPtr = &numberPlayers;
+         if (menu.loadGameMenu(players, bag, board, numberPlayersPtr) == true)
          {
             std::cin.clear();
-            gameloop(player1, player2, board, bag);
+            numberPlayers = *numberPlayersPtr;
+            gameloop(players, board, bag, numberPlayers);
          }
          else
          {
@@ -94,7 +97,7 @@ int main(void)
 // Pass the Gameboard in so that we can construct a new board
 // or pass in a loaded gameboard from a save file
 
-int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
+int gameloop(std::array<Player*, 4> players, Board *board, TileBag *bag, int numberPlayers)
 {
    Player* playerA = new Player(" "); 
    Player* playerB = new Player(" ");
@@ -109,57 +112,60 @@ int gameloop(Player *player1, Player *player2, Board *board, TileBag *bag)
    while (1)
    {
 
-      if (bag->getBagList()->getLength() == 0)
+      for (int i = 0; i < numberPlayers; i++) 
       {
-         if (player1->getCurrentHands()->getLength() == 0)
+         if (bag->getBagList()->getLength() == 0)
          {
-            
-            std::cout << "\n"
-                      << player1->getName() << " YOU WON WOOHOO!\n";
-            count++;
-            if (saveHighScore(topScores, player1, count) == true) 
+            if (players[i]->getCurrentHands()->getLength() == 0)
             {
+               
                std::cout << "\n"
-                         << player1->getName() << " YOU MADE IT TO THE TOP 5!\n";
-            }          
+                        << players[i]->getName() << " YOU WON WOOHOO!\n";
+               count++;
+               if (saveHighScore(topScores, players[i], count) == true) 
+               {
+                  std::cout << "\n"
+                           << players[i]->getName() << " YOU MADE IT TO THE TOP 5!\n";
+               }          
 
-            exit(EXIT_SUCCESS);
+               exit(EXIT_SUCCESS);
+            }
          }
+         playerTurn(players[i], board, bag, players, numberPlayers);
       }
-      playerTurn(player1, board, bag, player2);
 
-      if (bag->getBagList()->getLength() == 0)
-      {
-         if (player2->getCurrentHands()->getLength() == 0)
-         {
 
-            std::cout << "\n"
-                      << player2->getName() << " YOU WON WOOHOO!\n";
 
-            count++;
-            if (saveHighScore(topScores, player2, count) == true) 
-            {
-               std::cout << "\n"
-                         << player2->getName() << " YOU MADE IT TO THE TOP 5!\n";
-            }           
+      // if (bag->getBagList()->getLength() == 0)
+      // {
+      //    if (player2->getCurrentHands()->getLength() == 0)
+      //    {
 
-            exit(EXIT_SUCCESS);
-         }
-      }
-      playerTurn(player2, board, bag, player1);
+      //       std::cout << "\n"
+      //                 << player2->getName() << " YOU WON WOOHOO!\n";
+
+      //       count++;
+      //       if (saveHighScore(topScores, player2, count) == true) 
+      //       {
+      //          std::cout << "\n"
+      //                    << player2->getName() << " YOU MADE IT TO THE TOP 5!\n";
+      //       }           
+
+      //       exit(EXIT_SUCCESS);
+      //    }
+      // }
+      // playerTurn(player2, board, bag, player1);
    }
+   return 1;
    
    delete playerA;
    delete playerB;
    delete playerC;
    delete playerD;
    delete playerE;
-
-   return 1;
 }
 
-//
-void playerTurn(Player *player, Board *board, TileBag *bag, Player *other)
+void playerTurn(Player *player, Board *board, TileBag *bag, std::array<Player*, 4> players, int numberPlayers)
 {
 
    // system("clear");
@@ -172,7 +178,13 @@ void playerTurn(Player *player, Board *board, TileBag *bag, Player *other)
    {
       std::cin.clear();
       std::cout << player->getName() << ": " << player->getScore() << std::endl;
-      std::cout << other->getName() << ": " << other->getScore() << std::endl;
+      for (int i = 0 ; i < numberPlayers; i++)
+      {
+         if (players[i]->getName() != player->getName())
+         {
+            std::cout << players[i]->getName() << ": " << players[i]->getScore() << std::endl;
+         }
+      }
       std::string input = "";
       std::string command = "";
       std::string tile = "";
@@ -233,7 +245,7 @@ void playerTurn(Player *player, Board *board, TileBag *bag, Player *other)
       if (command == "place")
       {
 
-         if (place(tile, coordinates, player, board, bag, other) == true)
+         if (place(tile, coordinates, player, board, bag, players) == true)
          {
             playerTurn = false;
          }
@@ -255,7 +267,7 @@ void playerTurn(Player *player, Board *board, TileBag *bag, Player *other)
       }
       else if (command == "save")
       {
-         if (save(tile, board, player, other, bag, player->getName()) == false)
+         if (save(tile, board, players, numberPlayers, bag, player->getName()) == false)
          {
             error();
          }
@@ -281,7 +293,7 @@ void playerTurn(Player *player, Board *board, TileBag *bag, Player *other)
    return;
 }
 
-bool place(std::string tile, std::string location, Player *player, Board *board, TileBag *bag, Player *other)
+bool place(std::string tile, std::string location, Player *player, Board *board, TileBag *bag, std::array<Player*, 4> players)
 {
 
    if (isalpha(location[0]) == 0)
@@ -323,7 +335,7 @@ bool place(std::string tile, std::string location, Player *player, Board *board,
             board->updateBoard(y, x, player->getCurrentHands()->accessElement(i)->getTile());
             player->placeTile(y, x,
                               player->getCurrentHands()->accessElement(i)->getTile(), bag->getBagList(), board);
-            player->calculateScore(player, other, board);
+            player->calculateScore(player, players, board);
             return true;
          }
       }
@@ -353,7 +365,7 @@ bool replace(std::string tile, Player *player, LinkedList *tilebag)
    return false;
 }
 
-bool save(std::string saveName, Board *currentState, Player *player1, Player *player2, TileBag *tilebag, std::string activePlayer)
+bool save(std::string saveName, Board *currentState, std::array<Player*, 4> players, int numberPlayers, TileBag *tilebag, std::string activePlayer)
 {
 
    std::string str = saveName;
@@ -366,7 +378,7 @@ bool save(std::string saveName, Board *currentState, Player *player1, Player *pl
       }
    }
 
-   saveGame(saveName, currentState, player1, player2, tilebag, activePlayer);
+   saveGame(saveName, currentState, players, numberPlayers, tilebag, activePlayer);
 
    return true;
 }

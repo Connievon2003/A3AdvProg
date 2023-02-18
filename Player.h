@@ -4,10 +4,11 @@
 #include "LinkedList.h"
 #include "TileBag.h"
 #include "TileCodes.h"
-
 #include "Board.h"
+
 #include <iostream>
 #include <string>
+#include <array>
 
 // Player objects are what can be dealt tiles, place tiles
 // save the game -> basically the proxy for the human players
@@ -34,8 +35,8 @@ public:
     void dealTiles(LinkedList *tileBag);
     void placeTile(int y, int x, Tile *tile, LinkedList *TileBag, Board *board);
     void replaceTile(Tile *oldTile, LinkedList *tileBag);
-    void calculateScore(Player *player, Player *other, Board *board);
-    int checkQWIRKLE(Player *player, Player *other, Board *board);
+    void calculateScore(Player *player, std::array<Player*, 4> players, Board *board);
+    int checkQWIRKLE(Player *player, std::array<Player*, 4> players, Board *board);
     void setQWIRKLECounter(int count);
     int getQWIRKLECounter();
 

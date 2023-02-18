@@ -111,7 +111,7 @@ void setTileBag(std::string value, TileBag *bag)
 }
 
 // Saves the game to a text file
-void saveGame(std::string saveName, Board *currentState, Player *player1, Player *player2, TileBag *tilebag, std::string currentPlayer)
+void saveGame(std::string saveName, Board *currentState, std::array<Player*, 4> players, int count, TileBag *tilebag, std::string currentPlayer)
 {
     //int i = 1;
     std::string path = "./save/";
@@ -119,11 +119,14 @@ void saveGame(std::string saveName, Board *currentState, Player *player1, Player
     path += ".txt";
 
     std::ofstream outfile(path);
-    outfile << playerInfo(player1, 1);
-    outfile << playerInfo(player2, 1);
+    outfile << playerInfo(players[0], 1);
+    outfile << playerInfo(players[1], 1);
+    outfile << playerInfo(players[2], 1);
+    outfile << playerInfo(players[3], 1);
     outfile << ROWS << ", " << COLUMNS << "\n";
     outfile << currentState->printBoardValues() << "\n";
     outfile << tileBagContents(tilebag) << "\n";
+    outfile << std::to_string(count);
     outfile << currentPlayer;
     void close();
 }
@@ -195,10 +198,12 @@ std::string tileBagContents(TileBag *tilebag)
     return str;
 }
 
-std::string getCurrentPlayerName(Player *player1, Player *player2, std::string currentPlayer)
+std::string getCurrentPlayerName(std::array<Player*, 4> players, std::string currentPlayer)
 {
-    std::string name1 = player1->getName();
-    std::string name2 = player2->getName();
+    std::string name1 = players[0]->getName();
+    std::string name2 = players[1]->getName();
+    std::string name3 = players[2]->getName();
+    std::string name4 = players[3]->getName();
 
     if (currentPlayer == name1)
     {
@@ -207,6 +212,14 @@ std::string getCurrentPlayerName(Player *player1, Player *player2, std::string c
     else if (currentPlayer == name2)
     {
         return name2;
+    }
+    else if (currentPlayer == name3)
+    {
+        return name3;
+    }
+    else if (currentPlayer == name4)
+    {
+        return name4;
     }
     else
     {

@@ -17,9 +17,10 @@ public:
     // Functions
     void mainMenu();
     void creditDisplay();
-    void newGameMenu(Player *player1, Player *player2, TileBag *bag, Board *board);
-    bool loadGameMenu(Player *player1, Player *player2, TileBag *bag, Board *board);
+    int newGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board);
+    bool loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board, int *numberPlayers);
     bool nameCheck(std::string name);
+    int numCheck(std::string& input);
     //bool loadHighScores();
     char colours[6] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
     int shapes[6] = {CIRCLE, STAR_4, DIAMOND, SQUARE, STAR_6, CLOVER};

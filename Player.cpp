@@ -54,6 +54,7 @@ std::string Player::getName()
 {
     return this->name;
 }
+
 void Player::setName(std::string name)
 {
     this->name = name;
@@ -132,7 +133,7 @@ void Player::replaceTile(Tile *oldTile, LinkedList *tileBag)
 }
 //Player actions
 
-void Player::calculateScore(Player* player, Player* other, Board* board) {
+void Player::calculateScore(Player* player, std::array<Player*, 4> players, Board* board) {
    
     //copy data for simplicity
     LinkedList* tilesPlaced = player->getPlacedHands();    
@@ -180,10 +181,12 @@ void Player::calculateScore(Player* player, Player* other, Board* board) {
         }      
     }
     int totalRunningScore = 0;
-    totalRunningScore = runningScore + (player->getQWIRKLECounter() * 6) + (other->getQWIRKLECounter() * 6);
+    //TODO change 6 to number of tiles
+    totalRunningScore = runningScore + (players[0]->getQWIRKLECounter() * 6) + (players[1]->getQWIRKLECounter() * 6) + 
+                            (players[2]->getQWIRKLECounter() * 6) + (players[3]->getQWIRKLECounter() * 6);
 
     int QWIRKLEScore = 0;
-    QWIRKLEScore = player->checkQWIRKLE(player, other, board);
+    QWIRKLEScore = player->checkQWIRKLE(player, players, board);
 
     totalRunningScore = totalRunningScore + QWIRKLEScore;
     int incrementalScore = 0; 
@@ -194,7 +197,7 @@ void Player::calculateScore(Player* player, Player* other, Board* board) {
 }
 
 //Player actions
-int Player::checkQWIRKLE(Player* player, Player* other, Board* board) {
+int Player::checkQWIRKLE(Player* player, std::array<Player*, 4> players, Board* board) {
     std::vector<std::vector<Tile*>> boardState = board->getBoardState();
 
     int horizontalColorCheck = 0;
@@ -259,11 +262,11 @@ int Player::checkQWIRKLE(Player* player, Player* other, Board* board) {
     // Updating Player Score
     // Incremental QWIRKLE * 6 
 
-    int increment = localCounter - player->getQWIRKLECounter() - other->getQWIRKLECounter();
+    int increment = localCounter - players[0]->getQWIRKLECounter() - players[1]->getQWIRKLECounter() - players[2]->getQWIRKLECounter() - players[3]->getQWIRKLECounter();
     
-    if(localCounter - player->getQWIRKLECounter() - other->getQWIRKLECounter() >= 1) {
+    if(increment >= 1) {
         player->setQWIRKLECounter(increment);      
-
+        //TODO change 6 to number of tiles
         return increment * 6;      
     }
     else {

@@ -58,7 +58,7 @@ void Menu::creditDisplay()
 // Creates new users out of user input. Tiles are dealt out the player classes here
 // and the tilebag and board are initialised
 
-void Menu::newGameMenu(Player *player1, Player *player2, TileBag *bag, Board *board)
+int Menu::newGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board)
 {
     
     // Enter Player 1's name
@@ -66,26 +66,54 @@ void Menu::newGameMenu(Player *player1, Player *player2, TileBag *bag, Board *bo
 
     std::cout << "Starting a New Game\n\n";
 
-    // Loops until name requirements are met
-    while (playerNameLoop == true)
+    int numberPlayers = 2;
+    bool correctInput = false;
+    while (correctInput == false)
     {
-        std::cout << "Enter a name for player 1 (uppercase characters only)\n>  ";
+        std::cout << "How many players for this game?(Min2 max4)\n\n";
+        std::string input;
+        std::cin >> input;
+        if (numCheck(input) != 0)
+        {
+            if (std::stoi(input) < 5 && std::stoi(input) > 1)
+            {
+                numberPlayers = std::stoi(input);
+                correctInput = true;
+                std::cin.clear();
+            }
+            else 
+            {
+                std::cout << "Please enter only numbers between 2 and 4 \n";
+            }  
+        }
+        else 
+        {
+            std::cout << "Please enter only numbers between 2 and 4, no letters \n";
+        }
+    }
+    
+    int i = 0;
+    // Loops until name requirements are met
+    while (playerNameLoop == true || i < numberPlayers)
+    {
+        std::cout << "Enter a name for player " << i + 1 << " (uppercase characters only)\n>  ";
         if (!std::cin.eof())
         {
 
-            std::string name1;
-            std::cin >> name1;
+            std::string name;
+            std::cin >> name;
 
-            if (nameCheck(name1) == true)
+            if (nameCheck(name) == true)
             {
 
-                player1->setName(name1);
-                player1->dealTiles(bag->getBagList());
-                playerNameLoop = false;
-                std::cout << "Player 1 Created\n";
-
+                players[i]->setName(name);
+                players[i]->dealTiles(bag->getBagList());
+                //playerNameLoop = false;
+                std::cout << "Player " << i + 1 << " Created\n";
+                i++;
                 std::cin.clear();
                 std::cin.ignore();
+                
             }
             else
             {
@@ -93,6 +121,7 @@ void Menu::newGameMenu(Player *player1, Player *player2, TileBag *bag, Board *bo
                           << "numbers and symbols. "
                           << "Name must also be in upper case characters.)\n";
             }
+            
         }
         else
         {
@@ -102,50 +131,51 @@ void Menu::newGameMenu(Player *player1, Player *player2, TileBag *bag, Board *bo
         }
     }
 
-    playerNameLoop = true;
+    //playerNameLoop = true;
 
     // Enter Player 2's name
     // Loops until name requirements are met
-    while (playerNameLoop == true)
-    {
-        std::cout << "Enter a name for player 2 (uppercase characters only)\n>  ";
-        if (!std::cin.eof())
-        {
+    // while (playerNameLoop == true)
+    // {
+    //     std::cout << "Enter a name for player 2 (uppercase characters only)\n>  ";
+    //     if (!std::cin.eof())
+    //     {
 
-            std::string name2;
-            std::cin >> name2;
+    //         std::string name2;
+    //         std::cin >> name2;
 
-            if (nameCheck(name2) == true)
-            {
+    //         if (nameCheck(name2) == true)
+    //         {
 
-                player2->setName(name2);
-                player2->dealTiles(bag->getBagList());
-                playerNameLoop = false;
-                std::cout << "Player 2 Created\n";
+    //             player2->setName(name2);
+    //             player2->dealTiles(bag->getBagList());
+    //             playerNameLoop = false;
+    //             std::cout << "Player 2 Created\n";
 
-                std::cin.clear();
-                std::cin.ignore();
-            }
-            else
-            {
-                std::cout << "\n(Names must not have "
-                          << "numbers and symbols. "
-                          << "Name must also be in upper case characters.)\n";
-            }
-        }
-        else
-        {
-            std::cout << "Goodbye\n";
-            playerNameLoop = false;
-            exit(EXIT_SUCCESS);
-        }
-    }
+    //             std::cin.clear();
+    //             std::cin.ignore();
+    //         }
+    //         else
+    //         {
+    //             std::cout << "\n(Names must not have "
+    //                       << "numbers and symbols. "
+    //                       << "Name must also be in upper case characters.)\n";
+    //         }
+    //     }
+    //     else
+    //     {
+    //         std::cout << "Goodbye\n";
+    //         playerNameLoop = false;
+    //         exit(EXIT_SUCCESS);
+    //     }
+    // }
+    return numberPlayers;
 }
 
 // Open up the filestream, access the save file from user input only if its correct
 // load all information into objects ready to be passed into the gameloop.
 
-bool Menu::loadGameMenu(Player *player1, Player *player2, TileBag *bag, Board *board)
+bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board, int *numberPlayers)
 {
     // system("clear");
     // Take user input for filename
@@ -175,56 +205,107 @@ bool Menu::loadGameMenu(Player *player1, Player *player2, TileBag *bag, Board *b
     {
         if (i == 0)
         {
-            player1->setName(line);
+            players[0]->setName(line);
         }
         else if (i == 1)
         {
             std::string score = line;
-            player1->setScore(stoi(score), 1);
+            players[0]->setScore(stoi(score), 2);
         }
         else if (i == 2)
         {
-            player1->setCurrentHand(line, player1);
+            players[0]->setCurrentHand(line, players[0]);
         }
         else if (i == 3)
         {
-            player2->setName(line);
+            players[1]->setName(line);
         }
         else if (i == 4)
         {
             std::string score = line;
-            player2->setScore(stoi(score), 1);
+            players[1]->setScore(stoi(score), 2);
         }
         else if (i == 5)
         {
-            player1->setCurrentHand(line, player2);
+            players[1]->setCurrentHand(line, players[1]);
         }
         else if (i == 6)
         {
-            // Empty board is already initialised
+            players[2]->setName(line);
         }
         else if (i == 7)
         {
-            readBoard(line, board);
+            std::string score = line;
+            players[2]->setScore(stoi(score), 2);
         }
         else if (i == 8)
         {
-            setTileBag(line, bag);
+            players[2]->setCurrentHand(line, players[2]);
         }
         else if (i == 9)
         {
-            if (line == player1->getName())
+            players[3]->setName(line);
+        }
+        else if (i == 10)
+        {
+            std::string score = line;
+            players[3]->setScore(stoi(score), 2);
+        }
+        else if (i == 11)
+        {
+            players[3]->setCurrentHand(line, players[3]);
+        }
+        // else if (i == 3)
+        // {
+        //     player2->setName(line);
+        // }
+        // else if (i == 4)
+        // {
+        //     std::string score = line;
+        //     player2->setScore(stoi(score), 1);
+        // }
+        // else if (i == 5)
+        // {
+        //     player1->setCurrentHand(line, player2);
+        //}
+        else if (i == 12)
+        {
+            // Empty board is already initialised
+        }
+        else if (i == 13)
+        {
+            readBoard(line, board);
+        }
+        else if (i == 14)
+        {
+            setTileBag(line, bag);
+        }
+        else if (i == 15)
+        {
+            *numberPlayers = std::stoi(line);
+        }
+        else if (i == 16)
+        {
+            int j = 4;
+            while (j != 0)
             {
-            }
-            else
-            {
-
-                // swap player pointers if player 2's turn
-                // so they go first
-                Player *temp;
-                temp = player1;
-                player1 = player2;
-                player2 = temp;
+                if (line == players[0]->getName())
+                {
+                    j = 0;
+                }
+                else
+                {
+                    // swap player pointers to next player
+                    // so they go first
+                    Player *temp;
+                    temp = players[0];
+                    for (int k = 1; k < 4; k++)
+                    {
+                        players[k - 1]= players[k];
+                    }
+                    players[3] = temp;
+                }
+                j--;
             }
         }
         i++;
@@ -248,4 +329,9 @@ bool Menu::nameCheck(std::string name)
     {
         return uppConfirm = false;
     }
+}
+
+int Menu::numCheck(std::string& input)
+{
+    return std::count_if(input.begin(), input.end(), [](unsigned char c){ return std::isdigit(c);}); 
 }
