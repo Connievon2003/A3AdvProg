@@ -290,7 +290,8 @@ bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *boa
         }
         else if (i == 15)
         {
-            *numberPlayers = std::stoi(line);
+            int numP = std::stoi(line);
+            *numberPlayers = numP;
         }
         else if (i == 16)
         {
@@ -305,13 +306,7 @@ bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *boa
                 {
                     // swap player pointers to next player
                     // so they go first
-                    Player *temp;
-                    temp = players[0];
-                    for (int k = 1; k < 3; k++)
-                    {
-                        players[k - 1]= players[k];
-                    }
-                    players[3] = temp;
+                    players = rotatePointers(players);
                 }
                 j--;
             }
@@ -342,4 +337,16 @@ bool Menu::nameCheck(std::string name)
 int Menu::numCheck(std::string& input)
 {
     return std::count_if(input.begin(), input.end(), [](unsigned char c){ return std::isdigit(c);}); 
+}
+
+std::array<Player*, 4> rotatePointers(std::array<Player*, 4> players)
+{
+    Player *temp;
+    temp = players[0];
+    for (int k = 1; k < 4; k++)
+    {
+        players[k - 1]= players[k];
+    }
+    players[3] = temp;
+    return players;
 }
