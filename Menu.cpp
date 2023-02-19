@@ -139,44 +139,6 @@ int Menu::newGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board
         }
     }
 
-    //playerNameLoop = true;
-
-    // Enter Player 2's name
-    // Loops until name requirements are met
-    // while (playerNameLoop == true)
-    // {
-    //     std::cout << "Enter a name for player 2 (uppercase characters only)\n>  ";
-    //     if (!std::cin.eof())
-    //     {
-
-    //         std::string name2;
-    //         std::cin >> name2;
-
-    //         if (nameCheck(name2) == true)
-    //         {
-
-    //             player2->setName(name2);
-    //             player2->dealTiles(bag->getBagList());
-    //             playerNameLoop = false;
-    //             std::cout << "Player 2 Created\n";
-
-    //             std::cin.clear();
-    //             std::cin.ignore();
-    //         }
-    //         else
-    //         {
-    //             std::cout << "\n(Names must not have "
-    //                       << "numbers and symbols. "
-    //                       << "Name must also be in upper case characters.)\n";
-    //         }
-    //     }
-    //     else
-    //     {
-    //         std::cout << "Goodbye\n";
-    //         playerNameLoop = false;
-    //         exit(EXIT_SUCCESS);
-    //     }
-    // }
     return numberPlayers;
 }
 
@@ -283,6 +245,8 @@ bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *boa
         }
         else if (i == 16)
         {
+            // swap player pointers to next player
+            // so they go first
             if (line == players[0]->getName())
             {
             }
@@ -324,7 +288,7 @@ bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *boa
             //         // so they go first
             //         players = rotatePointers(players);
             //     }
-            //     j--;
+            //     j++;
             // }
         }
         i++;
