@@ -52,14 +52,12 @@ void TileBag::shuffleTileBag()
         int j = rand() % (i + 1);
         Node *newJ = newBag->accessElement(j);
         shuffledBag->addEnd(newJ->getTile());
-        // delete newJ;
     }
     this->newBag = shuffledBag;
-
-    // delete shuffledBag;
+    
 }
 
-// // Returns a Tile from the tile bag
+// Returns a Tile from the tile bag
 Tile *TileBag::getTile()
 {
     Tile *playTile = (newBag->accessElement(0))->getTile();

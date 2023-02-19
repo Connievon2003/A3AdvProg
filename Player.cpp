@@ -123,15 +123,6 @@ void Player::dealTiles(LinkedList *tileBag, int numberPlayers)
 
         tileBag->removeFront();
     }
-    // int i = 0;
-    // while (i < hand_size)
-    // {
-    //     Node *tile = tileBag->accessElement(0);
-    //     this->currentHands->addFront(tile->getTile());
-
-    //     tileBag->removeFront();
-    //     i++;        
-    // }
 }
 
 void Player::placeTile(int y, int x, Tile *tile, LinkedList *tileBag, Board *board)

@@ -63,7 +63,6 @@ void readBoard(std::string values, Board *board)
 // Separates the string in the locations and the tiles
 std::vector<std::string> returnVector(std::vector<std::string> vector, std::string value, int i, int *lengthPtr)
 {
-    // std::vector<std::string> vString;
     char separator = '0';
     int counter = 0;
     if (i == 1)
@@ -223,7 +222,7 @@ std::string getCurrentPlayerName(std::array<Player*, 4> players, std::string cur
     }
     else
     {
-        return currentPlayer;
+        return name1;
     }
 }
 

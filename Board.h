@@ -21,16 +21,16 @@ public:
     int boardScore; 
 
     Board();
-    ~Board();
+    //~Board();
     std::vector<std::vector<Tile *>> boardState;
     std::vector<std::vector<Tile *>> getBoardState();
 
-    void printNewBoard();
+    //void printNewBoard();
     void updateBoard(char y, int x, Tile *tile);
 
     std::string printBoardValues();
     void printCurrentBoard();
-    void loadSavedBoard();
+    //void loadSavedBoard();
 
     void setBoardScore(int x);
     int getBoardScore();

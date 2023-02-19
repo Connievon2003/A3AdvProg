@@ -307,7 +307,7 @@ bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *boa
                     // so they go first
                     Player *temp;
                     temp = players[0];
-                    for (int k = 1; k < 4; k++)
+                    for (int k = 1; k < 3; k++)
                     {
                         players[k - 1]= players[k];
                     }
