@@ -99,6 +99,7 @@ int main(void)
 
 int gameloop(std::array<Player*, 4> players, Board *board, TileBag *bag, int numberPlayers)
 {
+   std::cin.clear();
    Player* playerA = new Player(" "); 
    Player* playerB = new Player(" ");
    Player* playerC = new Player(" ");
@@ -106,8 +107,6 @@ int gameloop(std::array<Player*, 4> players, Board *board, TileBag *bag, int num
    Player* playerE = new Player(" ");
    std::array<Player*, 5> topScores = {playerA, playerB, playerC, playerD, playerE};
    int count = loadScores(topScores);
-   std::cin.clear();
-   // board->printCurrentBoard();
 
    while (1)
    {
@@ -133,28 +132,6 @@ int gameloop(std::array<Player*, 4> players, Board *board, TileBag *bag, int num
          }
          playerTurn(players[i], board, bag, players, numberPlayers);
       }
-
-
-
-      // if (bag->getBagList()->getLength() == 0)
-      // {
-      //    if (player2->getCurrentHands()->getLength() == 0)
-      //    {
-
-      //       std::cout << "\n"
-      //                 << player2->getName() << " YOU WON WOOHOO!\n";
-
-      //       count++;
-      //       if (saveHighScore(topScores, player2, count) == true) 
-      //       {
-      //          std::cout << "\n"
-      //                    << player2->getName() << " YOU MADE IT TO THE TOP 5!\n";
-      //       }           
-
-      //       exit(EXIT_SUCCESS);
-      //    }
-      // }
-      // playerTurn(player2, board, bag, player1);
    }
    return 1;
    
@@ -167,7 +144,6 @@ int gameloop(std::array<Player*, 4> players, Board *board, TileBag *bag, int num
 
 void playerTurn(Player *player, Board *board, TileBag *bag, std::array<Player*, 4> players, int numberPlayers)
 {
-
    // system("clear");
    board->printCurrentBoard();
    std::cout << player->getName() << " your turn \n";

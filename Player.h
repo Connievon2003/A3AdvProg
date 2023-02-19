@@ -29,7 +29,7 @@ public:
     void setScore(int score, int choice);
     LinkedList *getCurrentHands();
     LinkedList *getPlacedHands();
-    void setCurrentHand(std::string hand, Player *player);
+    void setCurrentHand(std::string hand, Player *player, int numberPlayers);
 
     // Functions
     void dealTiles(LinkedList *tileBag, int numberPlayers);
@@ -48,7 +48,6 @@ private:
     //char colours[6] = {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
     //int shapes[6] = {CIRCLE, STAR_4, DIAMOND, SQUARE, STAR_6, CLOVER};
     std::string name;
-    //int* hand_sizePtr;
     int qwirkleCounter;
     LinkedList *placedHands;
     LinkedList *currentHands;

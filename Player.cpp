@@ -65,9 +65,11 @@ LinkedList *Player::getCurrentHands()
     return this->currentHands;
 }
 
-void Player::setCurrentHand(std::string hand, Player *player)
+void Player::setCurrentHand(std::string hand, Player *player, int numberPlayers)
 {
-    for (int i = 0; i < 17; i = i + 3)
+    int hand_size = (36 / numberPlayers) - 1; 
+
+    for (int i = 0; i < hand_size; i = i + 3)
     {
 
         Tile *tile = new Tile();
@@ -99,22 +101,8 @@ void Player::dealTiles(LinkedList *tileBag, int numberPlayers)
     // define size of hand depending on number of players
     // add size of hand -1 number of tiles to hand and
     // remove size of hand -1 number of tiles from tile bag
-    int hand_size = 6; 
+    int hand_size = 12 / numberPlayers; 
     
-    switch (numberPlayers)
-    {
-        case 2:
-            hand_size = 6;
-            break;
-        case 3:
-            hand_size = 4;
-            break;
-        case 4:
-            hand_size = 3;
-            break;
-    }
-
-    //*hand_sizePtr = hand_size;
     for (int i = 0; i < hand_size; i++)
     {
 

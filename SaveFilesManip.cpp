@@ -118,6 +118,7 @@ void saveGame(std::string saveName, Board *currentState, std::array<Player*, 4> 
     path += ".txt";
 
     std::ofstream outfile(path);
+    outfile << std::to_string(count)<< "\n";
     outfile << playerInfo(players[0], 1);
     outfile << playerInfo(players[1], 1);
     if (players[2]->getName() == "none")
@@ -139,7 +140,6 @@ void saveGame(std::string saveName, Board *currentState, std::array<Player*, 4> 
     outfile << ROWS << ", " << COLUMNS << "\n";
     outfile << currentState->printBoardValues() << "\n";
     outfile << tileBagContents(tilebag) << "\n";
-    outfile << std::to_string(count)<< "\n";
     outfile << currentPlayer;
     void close();
 }

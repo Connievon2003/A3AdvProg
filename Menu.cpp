@@ -183,7 +183,7 @@ int Menu::newGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board
 // Open up the filestream, access the save file from user input only if its correct
 // load all information into objects ready to be passed into the gameloop.
 
-bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board, int *numberPlayers)
+bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *board, int *numberPlayersPtr)
 {
     // system("clear");
     // Take user input for filename
@@ -209,107 +209,123 @@ bool Menu::loadGameMenu(std::array<Player*, 4> players, TileBag *bag, Board *boa
     std::string line;
 
     int i = 0;
+    int numP = 0;
     while (getline(ifile, line))
     {
         if (i == 0)
         {
-            players[0]->setName(line);
+            numP = std::stoi(line);
+            *numberPlayersPtr = numP;
         }
         else if (i == 1)
+        {
+            players[0]->setName(line);
+        }
+        else if (i == 2)
         {
             std::string score = line;
             players[0]->setScore(stoi(score), 2);
         }
-        else if (i == 2)
-        {
-            players[0]->setCurrentHand(line, players[0]);
-        }
         else if (i == 3)
+        {
+            players[0]->setCurrentHand(line, players[0], numP);
+        }
+        else if (i == 4)
         {
             players[1]->setName(line);
         }
-        else if (i == 4)
+        else if (i == 5)
         {
             std::string score = line;
             players[1]->setScore(stoi(score), 2);
         }
-        else if (i == 5)
-        {
-            players[1]->setCurrentHand(line, players[1]);
-        }
         else if (i == 6)
+        {
+            players[1]->setCurrentHand(line, players[1], numP);
+        }
+        else if (i == 7)
         {
             players[2]->setName(line);
         }
-        else if (i == 7)
+        else if (i == 8)
         {
             std::string score = line;
             players[2]->setScore(stoi(score), 2);
         }
-        else if (i == 8)
-        {
-            players[2]->setCurrentHand(line, players[2]);
-        }
         else if (i == 9)
+        {
+            players[2]->setCurrentHand(line, players[2], numP);
+        }
+        else if (i == 10)
         {
             players[3]->setName(line);
         }
-        else if (i == 10)
+        else if (i == 11)
         {
             std::string score = line;
             players[3]->setScore(stoi(score), 2);
         }
-        else if (i == 11)
-        {
-            players[3]->setCurrentHand(line, players[3]);
-        }
-        // else if (i == 3)
-        // {
-        //     player2->setName(line);
-        // }
-        // else if (i == 4)
-        // {
-        //     std::string score = line;
-        //     player2->setScore(stoi(score), 1);
-        // }
-        // else if (i == 5)
-        // {
-        //     player1->setCurrentHand(line, player2);
-        //}
         else if (i == 12)
         {
-            // Empty board is already initialised
+            players[3]->setCurrentHand(line, players[3], numP);
         }
         else if (i == 13)
         {
-            readBoard(line, board);
+            // Empty board is already initialised
         }
         else if (i == 14)
         {
-            setTileBag(line, bag);
+            readBoard(line, board);
         }
         else if (i == 15)
         {
-            int numP = std::stoi(line);
-            *numberPlayers = numP;
+            setTileBag(line, bag);
         }
         else if (i == 16)
         {
-            int j = 4;
-            while (j != 0)
+            if (line == players[0]->getName())
             {
-                if (line == players[0]->getName())
-                {
-                    j = 0;
-                }
-                else
-                {
-                    // swap player pointers to next player
-                    // so they go first
-                    players = rotatePointers(players);
-                }
-                j--;
             }
+            else if (line == players[1]->getName())
+            {
+                Player* temp = players[0];
+                players[0] =  players[1];
+                players[1] = players[2];
+                players[2] = players[3];
+                players[3] = temp;
+            }
+            else if (line == players[2]->getName())
+            {
+                Player* temp0 = players[0];
+                Player* temp1 = players[1];
+                players[0] =  players[2];
+                players[1] = players[3];
+                players[2] = temp0;
+                players[3] = temp1;
+            }
+            else if (line == players[3]->getName())
+            {
+                Player* temp = players[0];
+                players[0] =  players[3];
+                players[3] = players[2];
+                players[2] = players[1];
+                players[1] = temp;
+            }
+            // int j = 0;
+            // while (j < 4)
+            // {
+            //     if (line == players[0]->getName())
+            //     {
+            //         j = 0;
+            //     }
+            //     else
+            //     {
+            //         // swap player pointers to next player
+            //         // so they go first
+            //         players = rotatePointers(players);
+            //     }
+            //     j--;
+            // }
         }
         i++;
     }
@@ -339,14 +355,14 @@ int Menu::numCheck(std::string& input)
     return std::count_if(input.begin(), input.end(), [](unsigned char c){ return std::isdigit(c);}); 
 }
 
-std::array<Player*, 4> rotatePointers(std::array<Player*, 4> players)
-{
-    Player *temp;
-    temp = players[0];
-    for (int k = 1; k < 4; k++)
-    {
-        players[k - 1]= players[k];
-    }
-    players[3] = temp;
-    return players;
-}
+// std::array<Player*, 4> Menu::rotatePointers(std::array<Player*, 4> players)
+// {
+//     Player *temp;
+//     temp = players[0];
+//     for (int k = 1; k < 4; k++)
+//     {
+//         players[k - 1]= players[k];
+//     }
+//     players[3] = temp;
+//     return players;
+// }
