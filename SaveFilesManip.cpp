@@ -120,8 +120,22 @@ void saveGame(std::string saveName, Board *currentState, std::array<Player*, 4> 
     std::ofstream outfile(path);
     outfile << playerInfo(players[0], 1);
     outfile << playerInfo(players[1], 1);
-    outfile << playerInfo(players[2], 1);
-    outfile << playerInfo(players[3], 1);
+    if (players[2]->getName() == "none")
+    {
+        outfile << playerInfo(players[2], 3);
+    }
+    else
+    {
+        outfile << playerInfo(players[2], 1);
+    }
+        if (players[3]->getName() == "none")
+    {
+        outfile << playerInfo(players[3], 3);
+    }
+    else
+    {
+        outfile << playerInfo(players[3], 1);
+    }
     outfile << ROWS << ", " << COLUMNS << "\n";
     outfile << currentState->printBoardValues() << "\n";
     outfile << tileBagContents(tilebag) << "\n";
@@ -148,6 +162,14 @@ std::string playerInfo(Player *player, int i)
         std::string pScore = std::to_string(player->getScore());
         std::string newLine = "\n";
         str = newLine + pName + newLine + pScore;
+    }
+        else if ( i == 3)
+    {
+        std::string pName = "none";
+        std::string pScore = "0";
+        std::string pHand = "A1,";
+        std::string newLine = "\n";
+        str = pName + newLine + pScore + newLine + pHand + newLine;
     }
     return str;
 }

@@ -35,10 +35,10 @@ void error();
 
 int main(void)
 {
-   Player *player1 = new Player("");
-   Player *player2 = new Player("");
-   Player *player3 = new Player("");
-   Player *player4 = new Player("");
+   Player *player1 = new Player("none");
+   Player *player2 = new Player("none");
+   Player *player3 = new Player("none");
+   Player *player4 = new Player("none");
    std::array<Player*, 4> players = {player1, player2, player3, player4};
    TileBag *bag = new TileBag(new LinkedList());
    std::cout << "\n";
