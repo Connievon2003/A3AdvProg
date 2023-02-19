@@ -272,7 +272,7 @@ int Player::checkQWIRKLE(Player* player, std::array<Player*, 4> players, Board* 
     
     if(increment >= 1) {
         player->setQWIRKLECounter(increment);      
-        //TODO 
+         
         return increment * 6;      
     }
     else {
